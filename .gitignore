@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+backend/downloads/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Secretos
+cookies.txt
+.env
+
+# Editor / SO
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store
+
+# App de escritorio (PyInstaller)
+build/
+dist/
+desktop/sonora.ico

@@ -1,0 +1,17 @@
+# Uso:  docker compose up -d     (construye si hace falta y arranca en segundo plano)
+#       docker compose down      (lo detiene y libera memoria)
+services:
+  sonora:
+    build: .                  # usa el Dockerfile de esta carpeta
+    image: sonora:latest
+    container_name: sonora
+    ports:
+      - "8000:8000"           # puerto_de_tu_PC:puerto_del_contenedor
+    environment:
+      SONORA_MAX_WORKERS: "2"
+      SONORA_FILE_TTL_MINUTES: "30"
+      # SONORA_ACCESS_KEY: "pon-una-clave"   # solo si lo expones fuera de tu PC
+      # SONORA_COOKIES_FILE: /cookies.txt    # si YouTube pide verificación
+    # volumes:
+    #   - ./cookies.txt:/cookies.txt:ro
+    restart: "no"             # no arranca solo; lo levantas cuando lo necesites
